@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSS 每日摘要 — {{.Date}}</title>
+<style>
+  :root {
+    --bg: #0f0f0f;
+    --surface: #1a1a2e;
+    --card: #16213e;
+    --accent: #0f3460;
+    --highlight: #e94560;
+    --text: #eaeaea;
+    --text-muted: #8892b0;
+    --border: #233554;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans TC', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    padding: 2rem 1rem;
+  }
+  .container { max-width: 900px; margin: 0 auto; }
+  header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border);
+  }
+  header h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #e94560, #0f3460);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  header .date {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-top: 0.3rem;
+  }
+  header .stats {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+  .category-section {
+    margin-bottom: 2.5rem;
+  }
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .category-header h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--highlight);
+  }
+  .category-badge {
+    background: var(--accent);
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+  }
+  .article {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.75rem;
+    transition: border-color 0.2s;
+  }
+  .article:hover { border-color: var(--highlight); }
+  .article-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .article-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+  }
+  .article-title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .article-title a:hover {
+    color: var(--highlight);
+    text-decoration: underline;
+  }
+  .importance {
+    flex-shrink: 0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .importance-5 { background: #e94560; color: #fff; }
+  .importance-4 { background: #e97845; color: #fff; }
+  .importance-3 { background: #0f3460; color: #ccc; }
+  .importance-2 { background: #233554; color: #999; }
+  .importance-1 { background: #1a1a2e; color: #666; }
+  .article-meta {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-top: 0.3rem;
+  }
+  .article-summary {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: #c0c0c0;
+  }
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+  }
+  @media (max-width: 600px) {
+    body { padding: 1rem 0.5rem; }
+    header h1 { font-size: 1.5rem; }
+    .article { padding: 0.8rem; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>RSS 每日摘要</h1>
+    <div class="date">{{.Date}}</div>
+    <div class="stats">共 {{.TotalCount}} 篇文章，來自 {{.SourceCount}} 個來源</div>
+  </header>
+
+  {{range .Categories}}
+  <section class="category-section">
+    <div class="category-header">
+      <h2>{{.DisplayName}}</h2>
+      <span class="category-badge">{{len .Articles}} 篇</span>
+    </div>
+    {{range .Articles}}
+    <div class="article">
+      <div class="article-header">
+        <div class="article-title"><a href="{{.Link}}" target="_blank" rel="noopener">{{.Title}}</a></div>
+        <span class="importance importance-{{.AIImportance}}">★ {{.AIImportance}}</span>
+      </div>
+      <div class="article-meta">{{.SourceName}} · {{.PublishedFormatted}}</div>
+      {{if .AISummary}}
+      <div class="article-summary">{{.AISummary}}</div>
+      {{end}}
+    </div>
+    {{end}}
+  </section>
+  {{end}}
+
+  <footer>
+    由 RSS Digest 自動產生 · AI 分類與摘要由 Claude 提供
+  </footer>
+</div>
+</body>
+</html>

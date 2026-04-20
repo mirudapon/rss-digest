@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.user.rssdigest</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/shin11209003/Desktop/KY/rss/rss-digest</string>
+        <string>--config</string>
+        <string>/Users/shin11209003/Desktop/KY/rss/config.yaml</string>
+        <string>--verbose</string>
+    </array>
+
+    <!-- 每天早上 7:00 執行 -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Hour</key>
+        <integer>7</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/shin11209003/Desktop/KY/rss</string>
+
+    <key>StandardOutPath</key>
+    <string>/tmp/rssdigest.out</string>
+
+    <key>StandardErrorPath</key>
+    <string>/tmp/rssdigest.err</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>ANTHROPIC_API_KEY</key>
+        <string>YOUR_API_KEY_HERE</string>
+    </dict>
+</dict>
+</plist>

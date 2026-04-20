@@ -1,0 +1,57 @@
+output_dir: "./output"
+db_path: "./rss.db"
+
+feeds:
+  # 科技新聞
+  - name: "Hacker News (Best)"
+    url: "https://hnrss.org/best"
+    category: "tech"
+
+  - name: "The Verge"
+    url: "https://www.theverge.com/rss/index.xml"
+    category: "tech"
+
+  - name: "TechCrunch"
+    url: "https://techcrunch.com/feed/"
+    category: "tech"
+
+  - name: "Ars Technica"
+    url: "https://feeds.arstechnica.com/arstechnica/index"
+    category: "tech"
+
+  # AI
+  - name: "MIT Technology Review - AI"
+    url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+    category: "ai"
+
+  - name: "OpenAI Blog"
+    url: "https://openai.com/blog/rss.xml"
+    category: "ai"
+
+  # 資安
+  - name: "Krebs on Security"
+    url: "https://krebsonsecurity.com/feed/"
+    category: "security"
+
+  - name: "The Hacker News (Security)"
+    url: "https://feeds.feedburner.com/TheHackersNews"
+    category: "security"
+
+  # 綜合新聞
+  - name: "Reuters - World"
+    url: "https://feeds.reuters.com/reuters/worldNews"
+    category: "general"
+
+  - name: "BBC News"
+    url: "https://feeds.bbci.co.uk/news/rss.xml"
+    category: "general"
+
+  # 科學
+  - name: "Nature - Latest Research"
+    url: "https://www.nature.com/nature.rss"
+    category: "science"
+
+  # 商業
+  - name: "Bloomberg"
+    url: "https://feeds.bloomberg.com/markets/news.rss"
+    category: "business"

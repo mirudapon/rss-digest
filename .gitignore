@@ -1,0 +1,7 @@
+rss-digest
+rss.db
+rss.db-wal
+rss.db-shm
+output/
+/tmp/
+.env
